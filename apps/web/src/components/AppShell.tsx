@@ -16,6 +16,7 @@ import { useJourneyStore } from '../lib/journey-store';
 import { useLangStore } from '../lib/lang-store';
 import { useMapSurfaceStore } from '../lib/map-surface-store';
 import { useThemeStore } from '../lib/theme-store';
+import { ChargePilotLogo } from './ChargePilotLogo';
 
 const RouteMap = lazy(() => import('./RouteMap').then((module) => ({ default: module.RouteMap })));
 
@@ -133,7 +134,7 @@ export function AppShell() {
           >
             <div className="flex items-center justify-between border-b border-[var(--cp-border)] px-4 py-3">
               <span className="flex items-center gap-2 text-base font-bold tracking-tight">
-                <img src="/mark.svg" alt="" width="26" height="26" /> ChargePilot
+                <ChargePilotLogo size={26} /> ChargePilot
               </span>
               <button
                 type="button"

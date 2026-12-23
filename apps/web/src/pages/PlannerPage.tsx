@@ -35,6 +35,7 @@ import { VehicleImage } from '../components/VehicleImage';
 import type { UserVehicleDTO } from '@chargepilot/shared';
 import { CoveredCar } from '../components/CoveredCar';
 import type { PlannerVehicle, LatLngInput, OptimizationMode, OptimizedPlanDTO, PlannedStopDTO } from '@chargepilot/shared';
+import { ChargePilotLogo } from '../components/ChargePilotLogo';
 import { LocationAutocomplete } from '../components/LocationAutocomplete';
 import { useMapSurfaceStore } from '../lib/map-surface-store';
 import { RouteProfileStrip } from '../components/RouteProfileStrip';
@@ -603,7 +604,7 @@ export function PlannerPage() {
       {collapsed && !chargersOpen && (
         <button type="button" onClick={() => setCollapsed(false)}
           className="cp-panel pointer-events-auto absolute left-3 top-3 z-30 flex h-11 items-center gap-2 rounded-full px-3 text-sm font-bold">
-          <img src="/mark.svg" alt="" width="26" height="26" />
+          <ChargePilotLogo size={26} />
           {leftView === 'PLAN' ? 'View trip' : leftView === 'ROUTES' ? 'View routes' : 'Plan a trip'}
         </button>
       )}
@@ -611,7 +612,7 @@ export function PlannerPage() {
         <aside className="cp-sheet cp-editor cp-panel pointer-events-auto absolute left-4 top-4 z-30 flex flex-col overflow-hidden rounded-3xl">
           <header className="flex items-center justify-between gap-2 px-5 pt-5">
             <div className="flex items-center gap-2 text-[17px] font-extrabold tracking-tight">
-              <img src="/mark.svg" alt="" width="32" height="32" />ChargePilot
+              <ChargePilotLogo size={32} />ChargePilot
             </div>
             <div className="flex items-center gap-1">
               <button type="button" onClick={() => setSavedOpen(true)} className="cp-action">

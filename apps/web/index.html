@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ChargePilot — EV Journey & Route Planner</title>
-    <meta name="theme-color" content="#102447" />
+    <meta name="theme-color" content="#065f46" />
     <meta property="og:title" content="ChargePilot India · EV trip planner" />
     <meta property="og:description" content="Compare routes, charging stops, time and cost for your EV, then follow your trip with GPS." />
     <meta property="og:type" content="website" />
@@ -15,11 +15,12 @@
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <style>
       .boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center;
-        gap: 16px; font: 700 30px/1.2 system-ui,sans-serif; letter-spacing: -1.5px; color: #102447;
-        background: radial-gradient(ellipse at 38% 18%, #ddfbf5, transparent 60%), linear-gradient(145deg,#f6fbff,#dbe5ff); }
-      .dark .boot { color: #f6fbff; background: radial-gradient(ellipse at top,#163856,#081327 77%); }
-      .boot img { border-radius: 24px; box-shadow: 0 12px 36px #245af54a; }
-      .boot svg { width: 190px; color: #5087fb; }
+        gap: 16px; font: 700 30px/1.2 system-ui,sans-serif; letter-spacing: -1.5px; color: #0d2818;
+        background: radial-gradient(ellipse at 38% 18%, #d1fae5, transparent 60%), linear-gradient(145deg,#f5f9f6,#dcfce7); }
+      .dark .boot { color: #f0fdf4; background: radial-gradient(ellipse at top,#064e3b,#08110d 77%); }
+      .boot img { border-radius: 24px; box-shadow: 0 12px 36px #0596694a; }
+      .boot svg { width: 190px; color: #059669; }
+      .dark .boot svg { color: #34d399; }
       @media (prefers-reduced-motion: no-preference) {
         .boot path { stroke-dasharray: 54 145; animation: travel 1.25s linear infinite; }
         @keyframes travel { from { stroke-dashoffset: 54; } to { stroke-dashoffset: -145; } }

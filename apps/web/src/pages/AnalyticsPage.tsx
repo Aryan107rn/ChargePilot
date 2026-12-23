@@ -138,8 +138,8 @@ function EfficiencyLineChart({ reports }: { reports: JourneyAnalyticsReportDTO[]
     <svg viewBox={`0 0 ${w} ${h}`} className="h-[180px] w-full">
       <defs>
         <linearGradient id="cpEffGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.02" />
+          <stop offset="0%" stopColor="var(--cp-info)" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="var(--cp-info)" stopOpacity="0.02" />
         </linearGradient>
       </defs>
       {[0, 0.5, 1].map((f) => {
@@ -156,11 +156,11 @@ function EfficiencyLineChart({ reports }: { reports: JourneyAnalyticsReportDTO[]
       })}
       {area && <path d={area} fill="url(#cpEffGrad)" />}
       {recent.length > 1 && (
-        <path d={line} fill="none" stroke="#38bdf8" strokeWidth="2.4" strokeLinejoin="round" />
+        <path d={line} fill="none" stroke="var(--cp-info)" strokeWidth="2.4" strokeLinejoin="round" />
       )}
       {recent.map((r, i) => (
         <g key={r.tripId}>
-          <circle cx={toX(i)} cy={toY(r.avgWhPerKm)} r="4" fill="#38bdf8" stroke="var(--cp-panel)" strokeWidth="1.5" />
+          <circle cx={toX(i)} cy={toY(r.avgWhPerKm)} r="4" fill="var(--cp-info)" stroke="var(--cp-panel)" strokeWidth="1.5" />
           <text x={toX(i)} y={h - 10} textAnchor="middle" fontSize="9" fill="var(--cp-text-muted)">
             {r.destinationLabel.slice(0, 7)}
           </text>
@@ -492,7 +492,7 @@ export function AnalyticsPage() {
                       <td className="py-3 font-mono text-[var(--cp-text-muted)]">
                         {r.actualEnergyKwh} <span className="opacity-60">/ {r.predictedEnergyKwh}</span> kWh
                       </td>
-                      <td className="py-3 font-mono text-[#38bdf8]">{r.avgWhPerKm}</td>
+                      <td className="py-3 font-mono text-[var(--cp-info)]">{r.avgWhPerKm}</td>
                       <td className="py-3 font-mono text-emerald-500">₹{r.actualCostInr}</td>
                       <td className="py-3 font-mono">
                         {r.predictedVsActualErrorPct > 0 ? '+' : ''}

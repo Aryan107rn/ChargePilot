@@ -353,14 +353,14 @@ export function RouteMap({
       }
     });
 
-    // 3. Selected route brightly lit in ABRP electric blue (subtle halo casing)
+    // 3. Selected route brightly lit in sustainable EV emerald (subtle halo casing)
     upsertLineLayer(map, 'cp-route-casing', coordinates, {
-      'line-color': mode === 'dark' ? '#075985' : '#ffffff',
+      'line-color': mode === 'dark' ? '#064e3b' : '#ffffff',
       'line-width': 9,
       'line-opacity': 0.88,
     });
     upsertLineLayer(map, 'cp-route-main', coordinates, {
-      'line-color': mode === 'dark' ? '#38bdf8' : '#2563eb',
+      'line-color': mode === 'dark' ? '#34d399' : '#059669',
       'line-width': 4.8,
       'line-opacity': 1,
     });
@@ -387,7 +387,7 @@ export function RouteMap({
       const aEl = document.createElement('div');
       aEl.style.zIndex = '5';
       aEl.className =
-        'grid h-6 w-6 place-items-center rounded-full border-2 border-white bg-blue-700 text-xs font-bold text-white shadow-md';
+        'grid h-6 w-6 place-items-center rounded-full border-2 border-white bg-emerald-700 text-xs font-bold text-white shadow-md';
       aEl.textContent = 'A';
       aEl.title = startSocPct !== null ? `Start (${Math.round(startSocPct)}%)` : 'Start';
       markersRef.current.push(
@@ -556,7 +556,7 @@ export function RouteMap({
     }
     if (!vehicleMarker.current) {
       const car = document.createElement('div');
-      car.className = 'grid h-10 w-10 place-items-center rounded-full border-2 border-white bg-blue-700 text-xl shadow-lg';
+      car.className = 'grid h-10 w-10 place-items-center rounded-full border-2 border-white bg-emerald-700 text-xl shadow-lg';
       car.style.zIndex = '8';
       car.textContent = '🚙';
       car.setAttribute('role', 'img');

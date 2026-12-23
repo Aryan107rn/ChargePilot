@@ -32,7 +32,7 @@ export function RouteChoices({ routes, plans, selected, units, onSelect }: Props
               className="w-full rounded-2xl p-3 text-left text-[13px] tabular-nums">
               <span className="flex items-center justify-between gap-2 font-bold">
                 <span className="flex items-center gap-2">
-                  <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs text-white ${active ? 'bg-blue-600' : 'bg-slate-600'}`}>{i + 1}</span>
+                  <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs text-white ${active ? 'bg-emerald-600' : 'bg-slate-600'}`}>{i + 1}</span>
                   {p.label}
                 </span>
                 <span className="flex shrink-0 items-center gap-1">

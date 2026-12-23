@@ -82,8 +82,8 @@ export function CorridorMap({
       source: SOURCE_ID,
       filter: ['has', 'point_count'],
       paint: {
-        'circle-color': curMode === 'dark' ? '#1e293b' : '#ffffff',
-        'circle-stroke-color': curMode === 'dark' ? 'rgba(59,130,246,0.6)' : 'rgba(37,99,235,0.45)',
+        'circle-color': curMode === 'dark' ? '#0f1d16' : '#ffffff',
+        'circle-stroke-color': curMode === 'dark' ? 'rgba(52,211,153,0.65)' : 'rgba(5,150,105,0.48)',
         'circle-stroke-width': 1.5,
         'circle-radius': ['step', ['get', 'point_count'], 13, 15, 16, 50, 20],
         'circle-opacity': 0.94,
@@ -117,7 +117,7 @@ export function CorridorMap({
           ['==', ['get', 'available'], 1],
           '#059669',
           ['==', ['get', 'isFast'], 1],
-          curMode === 'dark' ? '#3b82f6' : '#2563eb',
+          curMode === 'dark' ? '#2dd4bf' : '#0d9488',
           curMode === 'dark' ? '#64748b' : '#6b7280',
         ],
         'circle-radius': [
@@ -240,7 +240,7 @@ export function CorridorMap({
       <div ref={containerRef} className="h-full w-full" />
       <div className="cp-panel pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-3 rounded-lg px-3 py-1.5 text-[10px] text-[var(--cp-text-muted)]">
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-[#2563eb]" />
+          <span className="h-2 w-2 rounded-full bg-[#0d9488]" />
           Fast DC (50+ kW)
         </span>
         <span className="flex items-center gap-1.5">

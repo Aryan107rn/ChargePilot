@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
   <style>
-    .bg { fill: #eff6ff; stroke: #bfdbfe; }
-    .road { fill: #94a3b8; }
+    .bg { fill: #ecfdf5; stroke: #a7f3d0; }
+    .road { fill: #94a89d; }
     .dash { stroke: #ffffff; }
-    .car { fill: #10213b; }
-    .wheel-bg { fill: #eff6ff; }
-    .wheel { fill: #10213b; }
-    .station { fill: #1d4ed8; }
-    .cable { stroke: #1d4ed8; }
-    .bolt { fill: #6ee7b7; }
+    .car { fill: #0d2818; }
+    .wheel-bg { fill: #ecfdf5; }
+    .wheel { fill: #0d2818; }
+    .station { fill: #047857; }
+    .cable { stroke: #047857; }
+    .bolt { fill: #d9f99d; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #0f172a; stroke: #1e3a8a; }
-      .road { fill: #334155; }
-      .dash { stroke: #94a3b8; }
-      .car { fill: #f8fafc; }
-      .wheel-bg { fill: #0f172a; }
-      .wheel { fill: #f8fafc; }
-      .station { fill: #2563eb; }
-      .cable { stroke: #60a5fa; }
-      .bolt { fill: #6ee7b7; }
+      .bg { fill: #0c1f16; stroke: #065f46; }
+      .road { fill: #274034; }
+      .dash { stroke: #86b09a; }
+      .car { fill: #f0fdf4; }
+      .wheel-bg { fill: #0c1f16; }
+      .wheel { fill: #f0fdf4; }
+      .station { fill: #059669; }
+      .cable { stroke: #34d399; }
+      .bolt { fill: #d9f99d; }
     }
   </style>
   <rect class="bg" x="1" y="1" width="46" height="46" rx="13" stroke-width="1.5"/>
@@ -39,6 +39,6 @@
   <!-- Charging Station pillar -->
   <rect class="station" x="32" y="13" width="8.5" height="19.5" rx="2.4"/>
   <rect class="station" x="30.8" y="31" width="10.9" height="2.2" rx="1"/>
-  <!-- Electric green lightning bolt -->
+  <!-- Electric lime lightning bolt -->
   <path class="bolt" d="M36.9 16.4L33.8 21.4H36.1L35.4 25.3L38.7 20.1H36.3L36.9 16.4Z"/>
 </svg>

@@ -1,6 +1,6 @@
 # Vercel production
 
-The production site is https://chargepilot-india.vercel.app/.
+The production site is https://chargepilot-six.vercel.app/.
 The frontend and API are services of the existing Vercel project configured in the root vercel.json.
 GitHub pushes to the connected production branch trigger a deployment of both services.
 

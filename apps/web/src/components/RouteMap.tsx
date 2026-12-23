@@ -419,7 +419,13 @@ export function RouteMap({
         mode === 'dark'
           ? 'flex items-center gap-1.5 rounded-full bg-[#111827] px-2 py-0.5 text-[11px] font-semibold text-[#f9fafb] border border-white/20 shadow-sm transition-transform hover:scale-105 whitespace-nowrap tabular-nums'
           : 'flex items-center gap-1.5 rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-[#111827] border border-[#e5e7eb] shadow-sm transition-transform hover:scale-105 whitespace-nowrap tabular-nums';
-      pill.innerHTML = `<span style="display:inline-block;width:6px;height:6px;border-radius:999px;background:#059669;flex-shrink:0;"></span><span>${formatDuration(s.chargeDurationMin)} · ${formatInr(s.estimatedCostInr)}</span>`;
+      const dot = document.createElement('span');
+      dot.style.cssText =
+        'display:inline-block;width:6px;height:6px;border-radius:999px;background:#059669;flex-shrink:0;';
+      const label = document.createElement('span');
+      label.textContent = `${formatDuration(s.chargeDurationMin)} · ${formatInr(s.estimatedCostInr)}`;
+      pill.appendChild(dot);
+      pill.appendChild(label);
       pill.onclick = (ev) => {
         ev.stopPropagation();
         const full: MapCorridorStation = stationLookup.get(s.stationId) ?? {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chargepilot-shell-v2';
+const CACHE_NAME = 'chargepilot-shell-v3';
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(['/', '/index.html'])).then(() => self.skipWaiting()));
 });
@@ -10,11 +10,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
   const navigation = event.request.mode === 'navigate';
-  const asset = url.pathname.startsWith('/assets/') || ['/mark.svg'].includes(url.pathname);
-  if (!navigation && !asset) return;
+  const hashedAsset = url.pathname.startsWith('/assets/');
+  const markAsset = url.pathname === '/mark.svg';
+  if (!navigation && !hashedAsset && !markAsset) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    if (asset) {
+    if (hashedAsset) {
       const cached = await cache.match(event.request);
       if (cached) return cached;
     }

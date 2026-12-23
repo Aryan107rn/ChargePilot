@@ -1,0 +1,29 @@
+{
+  "name": "chargepilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ChargePilot — EV Mobility Intelligence, Journey Planning and Charging Optimization Platform (India / Nagpur–Mumbai Corridor)",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @chargepilot/shared && npm run build -w @chargepilot/api && npm run build -w @chargepilot/web",
+    "typecheck": "npm run typecheck -w @chargepilot/shared && npm run typecheck -w @chargepilot/api && npm run typecheck -w @chargepilot/web",
+    "test": "npm run test -w @chargepilot/api && npm run test -w @chargepilot/web",
+    "dev:api": "npm run dev -w @chargepilot/api",
+    "dev:web": "npm run dev -w @chargepilot/web",
+    "db:migrate": "npm run db:migrate -w @chargepilot/api",
+    "db:seed": "npm run db:seed -w @chargepilot/api",
+    "sync:ocm": "npm run sync:ocm -w @chargepilot/api",
+    "sync:india-stations": "npm run sync:india-stations -w @chargepilot/api",
+    "db:import-stations": "npm run db:import-stations -w @chargepilot/api",
+    "db:up": "docker compose -f docker/docker-compose.yml up -d",
+    "db:down": "docker compose -f docker/docker-compose.yml down"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

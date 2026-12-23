@@ -1,0 +1,426 @@
+@import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/noto-sans-devanagari";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -------------------- Dual Theme Tokens (Cool Neutral Light default, Slate Dark) -------------------- */
+:root {
+  --cp-canvas: #f8f9fa;
+  --cp-canvas-glow: rgba(37, 99, 235, 0.04);
+  --cp-rail: #ffffff;
+  --cp-panel: #ffffff;
+  --cp-panel-subtle: #f3f4f6;
+  --cp-glass: rgba(246, 250, 255, 0.76);
+  --cp-glass-hover: rgba(255, 255, 255, 0.98);
+  --cp-glass-sheen: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.1) 45%,
+    rgba(37, 99, 235, 0.03) 100%
+  );
+  --cp-border: rgba(51, 81, 127, .15);
+  --cp-border-glass: rgba(255,255,255,.92);
+  --cp-text: #10213b;
+  --cp-text-muted: #475a73;
+  --cp-text-subtle: #566a83;
+
+  --cp-accent: #224fe2;
+  --cp-accent-bright: #1d4ed8;
+  --cp-accent-soft: #eff6ff;
+  --cp-accent-border: rgba(37, 99, 235, 0.28);
+
+  --cp-wire-stroke: rgba(17, 24, 39, 0.35);
+  --cp-wire-stroke-dim: rgba(17, 24, 39, 0.14);
+  --cp-wire-fill: rgba(37, 99, 235, 0.06);
+  --cp-wire-pedestal: rgba(255, 255, 255, 0.85);
+  --cp-wire-beam: #224fe2;
+
+  --cp-ok: #057253;
+  --cp-ok-soft: rgba(5, 150, 105, 0.1);
+  --cp-warn: #9a5207;
+  --cp-warn-soft: rgba(217, 119, 6, 0.1);
+  --cp-err: #dc2626;
+  --cp-err-soft: rgba(220, 38, 38, 0.1);
+  --cp-info: #224fe2;
+  --cp-info-soft: #eff6ff;
+  --cp-tick: rgba(17, 24, 39, 0.16);
+  --cp-shadow-card: 0 18px 52px -20px #18366a45, 0 3px 10px #2445750d, inset 0 1px 0 #ffffffa3;
+}
+
+.dark {
+  --cp-canvas: #0b0f17;
+  --cp-canvas-glow: rgba(59, 130, 246, 0.06);
+  --cp-rail: #0f1420;
+  --cp-panel: #111827;
+  --cp-panel-subtle: #182032;
+  --cp-glass: rgba(13, 25, 46, .82);
+  --cp-glass-hover: rgba(24, 32, 50, 0.94);
+  --cp-glass-sheen: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.01) 45%,
+    rgba(59, 130, 246, 0.05) 100%
+  );
+  --cp-border: rgba(255, 255, 255, 0.09);
+  --cp-border-glass: rgba(255, 255, 255, 0.12);
+  --cp-text: #f9fafb;
+  --cp-text-muted: #c0cde1;
+  --cp-text-subtle: #a0b1ca;
+
+  --cp-accent: #88baff;
+  --cp-accent-bright: #60a5fa;
+  --cp-accent-soft: rgba(59, 130, 246, 0.15);
+  --cp-accent-border: rgba(59, 130, 246, 0.34);
+
+  --cp-wire-stroke: rgba(243, 244, 246, 0.38);
+  --cp-wire-stroke-dim: rgba(243, 244, 246, 0.14);
+  --cp-wire-fill: rgba(59, 130, 246, 0.12);
+  --cp-wire-pedestal: rgba(17, 24, 39, 0.85);
+  --cp-wire-beam: #3b82f6;
+
+  --cp-ok: #10b981;
+  --cp-ok-soft: rgba(16, 185, 129, 0.14);
+  --cp-warn: #f59e0b;
+  --cp-warn-soft: rgba(245, 158, 11, 0.14);
+  --cp-err: #ef4444;
+  --cp-err-soft: rgba(239, 68, 68, 0.15);
+  --cp-info: #60a5fa;
+  --cp-info-soft: rgba(59, 130, 246, 0.15);
+  --cp-tick: rgba(255, 255, 255, 0.16);
+  --cp-shadow-card: 0 12px 28px -14px rgba(0, 0, 0, 0.55);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--cp-canvas);
+    color: var(--cp-text);
+    font-family: "DM Sans Variable", "Noto Sans Devanagari Variable", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    letter-spacing: -0.006em;
+    transition: background-color 220ms ease, color 220ms ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "DM Sans Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    font-weight: 600;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    letter-spacing: inherit;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Keep numeric UI elements in clean sans-serif with tabular alignment (never code monospace) */
+  .font-mono {
+    font-family: "DM Sans Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .maplibregl-map {
+    font-family: "DM Sans Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif !important;
+  }
+}
+
+/* -------------------- Reusable Glass & Panel Surfaces -------------------- */
+@layer components {
+  .cp-panel {
+    background: var(--cp-glass-sheen), var(--cp-glass);
+    border: 1px solid var(--cp-border-glass);
+    backdrop-filter: blur(24px) saturate(145%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+    box-shadow: var(--cp-shadow-card);
+    transition: background-color 220ms ease, border-color 180ms ease;
+  }
+
+  .cp-btn-primary {
+    background: linear-gradient(112deg, #2465ee, #3246d7);
+    box-shadow: 0 6px 16px -6px #224fe284, inset 0 1px 0 #ffffff45;
+    color: #ffffff;
+    transition: background-color 150ms ease, opacity 150ms ease;
+  }
+
+  .dark .cp-btn-primary {
+    color: #ffffff;
+  }
+
+  .cp-btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .cp-glass {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--cp-glass);
+    border: 1px solid var(--cp-border-glass);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    box-shadow: var(--cp-shadow-card);
+    transition: background-color 240ms ease, border-color 240ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.cp-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--cp-glass-sheen);
+  opacity: 0.32;
+}
+
+.cp-glass:hover {
+  background-color: var(--cp-glass-hover);
+  border-color: var(--cp-accent-border);
+  transform: translateY(-2px);
+}
+
+.cp-tick-track {
+  height: 6px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--cp-tick) 0px,
+    var(--cp-tick) 1.5px,
+    transparent 1.5px,
+    transparent 5px
+  );
+}
+
+/* -------------------- Keyframe Motion System -------------------- */
+@keyframes cpFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cpDrawLine {
+  from {
+    stroke-dashoffset: var(--dash-len, 1200);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cpEnergyPulse {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes cpGlowBreath {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes cpBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.cp-animate-in {
+  animation: cpFadeUp 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cp-delay-1 {
+  animation-delay: 80ms;
+}
+.cp-delay-2 {
+  animation-delay: 160ms;
+}
+.cp-delay-3 {
+  animation-delay: 240ms;
+}
+.cp-delay-4 {
+  animation-delay: 320ms;
+}
+.cp-delay-5 {
+  animation-delay: 400ms;
+}
+
+.cp-bar-fill {
+  transform-origin: left center;
+  animation: cpBarGrow 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cp-wire-draw {
+  stroke-dasharray: var(--dash-len, 1200);
+  stroke-dashoffset: var(--dash-len, 1200);
+  animation: cpDrawLine 1500ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.cp-energy-flow {
+  stroke-dasharray: 42 198;
+  animation: cpEnergyPulse 3.2s linear infinite;
+}
+
+.cp-glow-dot {
+  animation: cpGlowBreath 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-animate-in,
+  .cp-bar-fill,
+  .cp-wire-draw,
+  .cp-energy-flow,
+  .cp-glow-dot {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* MapLibre popup theming */
+.maplibregl-popup-content {
+  background: var(--cp-panel);
+  color: var(--cp-text);
+  border: 1px solid var(--cp-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  box-shadow: var(--cp-shadow-card);
+}
+
+.maplibregl-popup-tip {
+  border-top-color: var(--cp-panel) !important;
+  border-bottom-color: var(--cp-panel) !important;
+}
+
+.dark .maplibregl-ctrl-attrib {
+  background: rgba(17, 17, 16, 0.72) !important;
+  color: rgba(243, 242, 237, 0.6) !important;
+}
+
+.dark .maplibregl-ctrl-attrib a {
+  color: rgba(243, 242, 237, 0.75) !important;
+}
+
+/* Quiet ABRP-style scrollbars inside drawers & overlays */
+.cp-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(152, 150, 142, 0.28) transparent;
+}
+.cp-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.cp-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cp-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(152, 150, 142, 0.28);
+  border-radius: 999px;
+}
+.cp-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(152, 150, 142, 0.5);
+}
+
+/* Keep the map visible through the shell, with a solid fallback for older browsers. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cp-panel, .cp-glass { background: var(--cp-panel); }
+}
+button:enabled, summary { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 2px; }
+.cp-sheet { width: min(396px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); }
+.cp-editor { background-image: radial-gradient(ellipse at top right, #76eadc26, transparent 40%), var(--cp-glass-sheen); }
+.cp-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  border-radius: 12px;
+  padding-inline: 8px;
+  color: var(--cp-accent);
+  font-size: 12px;
+  font-weight: 650;
+}
+.cp-action:enabled:hover { background: var(--cp-accent-soft); }
+.cp-action:disabled { opacity: .5; }
+.cp-locations label { font-size: 12px; font-weight: 650; }
+.cp-locations input {
+  height: 44px;
+  background: color-mix(in srgb, var(--cp-panel) 84%, transparent);
+  font-size: 14px;
+  font-weight: 500;
+}
+.cp-locations input::placeholder { color: var(--cp-text-subtle); }
+.cp-locations input:focus { box-shadow: 0 0 0 3px var(--cp-accent-border); }
+.cp-locations .cp-panel { background: var(--cp-panel); }
+.cp-vehicle { border: 1px solid var(--cp-border); background: color-mix(in srgb, var(--cp-panel) 67%, transparent); }
+.cp-vehicle input { height: 20px; cursor: pointer; }
+.cp-receipt summary::-webkit-details-marker { display: none; }
+.cp-results .cp-scroll { font-size: 13px; }
+.cp-results .cp-scroll :is(.text-\[10px\], .text-\[11px\]) { font-size: 12px; }
+@media (max-width: 767px) {
+  .cp-sheet {
+    top: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    left: 10px;
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 76px);
+  }
+  .cp-results { height: 63dvh; }
+  .cp-locations input { font-size: 16px; }
+  .cp-editor .cp-scroll { padding-block: 12px; }
+  .cp-action { padding-inline: 6px; min-height: 38px; }
+}
+@media (max-width: 360px) {
+  .cp-sheet > header { padding-inline: 10px; }
+  .cp-action { padding-inline: 3px; }
+}
+.cp-map-loading {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  background: radial-gradient(ellipse at 75% 30%, var(--cp-accent-soft), var(--cp-canvas));
+  color: var(--cp-text-muted);
+  font-weight: 600;
+}

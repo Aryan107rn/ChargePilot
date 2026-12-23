@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.npm/
+
+# Builds
+dist/
+build/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Handoff (local agent checkpoint; do not commit unless requested)
+.ai-workspace/
+
+# Downloaded open-data caches (re-generate via npm run sync:ocm)
+apps/api/data/
+
+# Test coverage
+coverage/

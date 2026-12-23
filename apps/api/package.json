@@ -1,0 +1,48 @@
+{
+  "name": "@chargepilot/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'),p=require('node:path');fs.mkdirSync(p.join('dist','db','data'),{recursive:true});fs.copyFileSync(p.join('src','db','data','india-ev-catalog-2026.json'),p.join('dist','db','data','india-ev-catalog-2026.json'));fs.writeFileSync(p.join('dist','package.json'),JSON.stringify({type:'module'})+String.fromCharCode(10));\"",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed": "tsx src/db/seed.ts",
+    "sync:ocm": "tsx src/db/sync-ocm.ts",
+    "sync:india-stations": "tsx src/integrations/india-dataset/ingest-cli.ts",
+    "db:import-stations": "tsx src/integrations/india-dataset/import-to-db.ts"
+  },
+  "dependencies": {
+    "@chargepilot/shared": "*",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.40.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "ioredis": "^6.2.0",
+    "jose": "^6.0.10",
+    "pg": "^8.14.1",
+    "pino": "^9.6.0",
+    "ws": "^8.23.4",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.13.10",
+    "@types/pg": "^8.11.11",
+    "@types/supertest": "^6.0.2",
+    "@types/ws": "^8.18.2",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
